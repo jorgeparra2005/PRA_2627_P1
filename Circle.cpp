@@ -1,10 +1,13 @@
 #include <cmath>
+#include <stdexcept>
 #include "Circle.h"
 
 Circle::Circle() : Shape(), center(0, 0), radius(1) {}
 
 Circle::Circle(std::string color, Point2D center, double radius)
-    : Shape(color), center(center), radius(radius) {}
+    : Shape(color), center(center) {
+    set_radius(radius);
+}
 
 Point2D Circle::get_center() const {
     return center;
@@ -19,6 +22,9 @@ double Circle::get_radius() const {
 }
 
 void Circle::set_radius(double r) {
+    if (r < 0) {
+        throw std::invalid_argument("Radio inválido!");
+    }
     radius = r;
 }
 
